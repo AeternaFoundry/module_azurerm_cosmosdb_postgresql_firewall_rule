@@ -34,6 +34,14 @@ EOT
     ])
     error_message = "must consist of letters, digits, underscores, periods and hyphens. The first character must be a letter or digit, and the last character must be a letter, a digit or an underscore"
   }
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.cosmosdb_postgresql_firewall_rules : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.cluster_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
